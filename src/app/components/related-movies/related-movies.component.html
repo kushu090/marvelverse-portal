@@ -1,0 +1,49 @@
+<section class="related-movies-section">
+
+  <div class="related-header">
+
+    <div>
+      <span class="eyebrow">
+        CONTINUE YOUR MCU JOURNEY
+      </span>
+
+      <h2>You May Also Like</h2>
+
+      <p>
+        Discover more Marvel movies related to
+        {{ movie.title }}.
+      </p>
+    </div>
+
+    <span class="recommendation-badge">
+      RECOMMENDED FOR YOU
+    </span>
+
+  </div>
+
+  @if (relatedMovies.length > 0) {
+
+    <div class="related-movies-grid">
+
+      @for (relatedMovie of relatedMovies; track relatedMovie.id) {
+
+        <app-movie-card
+          [movie]="relatedMovie">
+        </app-movie-card>
+
+      }
+
+    </div>
+
+  } @else {
+
+    <div class="related-empty">
+      <h3>No related movies found</h3>
+      <p>
+        Explore other MCU phases to discover more movies.
+      </p>
+    </div>
+
+  }
+
+</section>

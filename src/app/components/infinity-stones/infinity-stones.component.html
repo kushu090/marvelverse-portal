@@ -1,0 +1,198 @@
+<div class="infinity-page">
+
+  <!-- Heading -->
+
+  <section class="infinity-hero">
+
+    <span class="eyebrow">
+      THE INFINITY SAGA
+    </span>
+
+    <h1>Infinity Stones Explorer</h1>
+
+    <p>
+      Discover the six cosmic artifacts that shaped
+      the Marvel Cinematic Universe.
+    </p>
+
+  </section>
+
+  <!-- Exploration Progress -->
+
+  <section class="exploration-panel">
+
+    <div class="progress-heading">
+
+      <div>
+        <h2>Your Infinity Journey</h2>
+        <p>
+          {{ exploredCount }} of {{ stones.length }}
+          Infinity Stones explored
+        </p>
+      </div>
+
+      <button type="button" (click)="resetProgress()">
+        Reset Progress
+      </button>
+
+    </div>
+
+    <div
+      class="progress-track"
+      role="progressbar"
+      aria-label="Infinity Stones exploration progress"
+      [attr.aria-valuenow]="progressPercentage"
+      aria-valuemin="0"
+      aria-valuemax="100"
+    >
+      <div
+        class="progress-fill"
+        [style.width.%]="progressPercentage">
+      </div>
+    </div>
+
+  </section>
+
+  <!-- Stone Cards -->
+
+  <section class="stones-grid">
+
+    @for (stone of stones; track stone.id) {
+
+      <button
+        type="button"
+        class="stone-card"
+        [class.selected]="selectedStone.id === stone.id"
+        [style.--stone-color]="stone.color"
+        (click)="selectStone(stone)"
+      >
+
+        <div class="stone-glow">
+
+          <img
+            [src]="stone.image"
+            [alt]="stone.name"
+            class="stone-image"
+          />
+
+        </div>
+
+        <h3>{{ stone.name }}</h3>
+
+        <p>{{ stone.power }}</p>
+
+        @if (exploredStoneIds.includes(stone.id)) {
+          <span class="explored-badge">
+            ✓ Explored
+          </span>
+        }
+
+      </button>
+
+    }
+
+  </section>
+
+  <!-- Selected Stone Details -->
+
+  <section
+    class="stone-details"
+    [style.--stone-color]="selectedStone.color"
+  >
+
+    <div class="stone-details-header">
+
+      <span class="eyebrow">
+        INFINITY STONE PROFILE
+      </span>
+
+      <h2>{{ selectedStone.name }}</h2>
+
+      <p>{{ selectedStone.description }}</p>
+
+    </div>
+
+    <div class="stone-info-grid">
+
+      <div class="stone-info-card">
+        <span>Associated Artifact</span>
+        <strong>{{ selectedStone.artifact }}</strong>
+      </div>
+
+      <div class="stone-info-card">
+        <span>Primary Power</span>
+        <strong>{{ selectedStone.power }}</strong>
+      </div>
+
+    </div>
+
+    <div class="stone-history">
+
+      <h3>History in the MCU</h3>
+
+      <p>{{ selectedStone.history }}</p>
+
+    </div>
+
+    <div class="stone-characters">
+
+      <h3>Associated Characters</h3>
+
+      <div class="character-tags">
+
+        @for (character of selectedStone.characters; track character) {
+          <span>{{ character }}</span>
+        }
+
+      </div>
+
+    </div>
+
+    <!-- Movie Appearances -->
+
+    <div class="stone-movies">
+
+      <h3>MCU Movie Appearances</h3>
+
+      <div class="movie-links">
+
+        @for (title of selectedStone.movies; track title) {
+
+          @if (getMovie(title); as movie) {
+
+            <a [routerLink]="['/movie', movie.id]">
+              {{ movie.title }} →
+            </a>
+
+          } @else {
+
+            <span>{{ title }}</span>
+
+          }
+
+        }
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Completion Message -->
+
+  @if (exploredCount === stones.length) {
+
+    <section class="completion-banner">
+
+      <h2>💎 Infinity Explorer Unlocked!</h2>
+
+      <p>
+        You've explored all six Infinity Stones.
+        The power of the Infinity Saga is yours to discover!
+      </p>
+
+    </section>
+
+  }
+
+</div>

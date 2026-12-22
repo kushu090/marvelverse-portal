@@ -1,0 +1,168 @@
+<div class="chronology-page">
+
+  <section class="chronology-hero">
+    <span class="eyebrow">THE MCU TIMELINE</span>
+
+    <h1>MCU Chronology Explorer</h1>
+
+    <p>
+      Explore Marvel movies in release order
+      or follow their approximate story chronology.
+    </p>
+  </section>
+
+  <!-- Filters -->
+
+  <section class="chronology-filters">
+
+    <div class="filter-group">
+      <label for="order">Viewing Order</label>
+
+      <select id="order" [(ngModel)]="selectedOrder">
+        <option value="release">Release Order</option>
+        <option value="story">Story Order</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label for="saga">MCU Saga</label>
+
+      <select id="saga" [(ngModel)]="selectedSaga">
+        <option value="All">All Sagas</option>
+        <option value="Infinity">Infinity Saga</option>
+        <option value="Multiverse">Multiverse Saga</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label for="phase">MCU Phase</label>
+
+      <select id="phase" [(ngModel)]="selectedPhase">
+        <option [ngValue]="0">All Phases</option>
+
+        @for (phase of phases; track phase) {
+          <option [ngValue]="phase">
+            Phase {{ phase }}
+          </option>
+        }
+      </select>
+    </div>
+
+    <button
+      type="button"
+      class="reset-btn"
+      (click)="resetFilters()">
+      Reset Filters
+    </button>
+
+  </section>
+
+  <!-- Progress -->
+
+  <section class="chronology-progress">
+
+    <div class="progress-heading">
+      <h2>Your Viewing Progress</h2>
+
+      <span>
+        {{ watchedCount }}/{{ movies.length }} Watched
+      </span>
+    </div>
+
+    <div
+      class="progress-track"
+      role="progressbar"
+      aria-label="Timeline viewing progress"
+      [attr.aria-valuenow]="progressPercentage"
+      aria-valuemin="0"
+      aria-valuemax="100">
+
+      <div
+        class="progress-fill"
+        [style.width.%]="progressPercentage">
+      </div>
+    </div>
+
+  </section>
+
+  <!-- Timeline -->
+
+  <section class="timeline-list">
+
+    @for (movie of movies; track movie.id) {
+
+      <article class="timeline-item">
+
+        <div class="timeline-number">
+          {{ $index + 1 }}
+        </div>
+
+        <div class="timeline-card">
+
+          <a
+            class="timeline-poster"
+            [routerLink]="['/movie', movie.id]">
+
+            @if (movie.poster) {
+              <img
+                [src]="movie.poster"
+                [alt]="movie.title"
+                loading="lazy">
+            } @else {
+              <span>✦</span>
+            }
+
+          </a>
+
+          <div class="timeline-content">
+
+            <span class="movie-phase">
+              PHASE {{ movie.phase }}
+            </span>
+
+            <h2>
+              <a [routerLink]="['/movie', movie.id]">
+                {{ movie.title }}
+              </a>
+            </h2>
+
+            <p>
+              {{ movie.year }} · {{ movie.director }}
+            </p>
+
+            <div class="timeline-actions">
+
+              <button
+                type="button"
+                [class.watched]="watchlistService.watched().includes(movie.id)"
+                (click)="toggleWatched(movie.id)">
+
+                {{ watchlistService.watched().includes(movie.id)
+                  ? '✓ Watched'
+                  : 'Mark Watched' }}
+
+              </button>
+
+              <a [routerLink]="['/movie', movie.id]">
+                View Details →
+              </a>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </article>
+
+    } @empty {
+
+      <p class="empty">
+        No movies match the selected filters.
+      </p>
+
+    }
+
+  </section>
+
+</div>

@@ -1,0 +1,369 @@
+:host {
+  display: block;
+}
+
+/* Main Page */
+
+.infinity-page {
+  padding: 30px 0 60px;
+  color: white;
+}
+
+/* Hero */
+
+.infinity-hero {
+  padding: 50px;
+  border-radius: 20px;
+
+  background:
+    radial-gradient(
+      circle at 80% 20%,
+      rgba(156, 39, 176, 0.35),
+      transparent 45%
+    ),
+    linear-gradient(135deg, #121827, #291b35);
+
+  border: 1px solid rgba(156, 39, 176, 0.3);
+}
+
+.eyebrow {
+  color: #d48cff;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.infinity-hero h1 {
+  font-size: clamp(32px, 4vw, 52px);
+  margin: 15px 0;
+}
+
+.infinity-hero p {
+  max-width: 650px;
+  color: #c5ccdb;
+}
+
+/* Progress Panel */
+
+.exploration-panel {
+  margin-top: 30px;
+  padding: 25px;
+
+  background: #18202e;
+  border: 1px solid #364055;
+  border-radius: 16px;
+}
+
+.progress-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.progress-heading h2 {
+  margin: 0;
+}
+
+.progress-heading p {
+  color: #aeb9c9;
+}
+
+.progress-heading button {
+  padding: 10px 15px;
+  background: transparent;
+  color: #ff8794;
+
+  border: 1px solid #a63a50;
+  border-radius: 9px;
+  cursor: pointer;
+}
+
+.progress-track {
+  height: 13px;
+  background: #303a4c;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-top: 15px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #5e35b1, #d48cff);
+  transition: width 0.4s ease;
+}
+
+/* Stone Grid */
+
+.stones-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 22px;
+  margin-top: 35px;
+}
+
+/* Stone Cards */
+
+.stone-card {
+  position: relative;
+  min-height: 290px;
+  padding: 25px;
+
+  background: #151c2b;
+  border: 1px solid #354056;
+  border-radius: 18px;
+
+  color: white;
+  text-align: center;
+  cursor: pointer;
+
+  transition:
+    transform 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.stone-card:hover,
+.stone-card.selected {
+  transform: translateY(-7px);
+
+  border-color: var(--stone-color);
+
+  box-shadow:
+    0 0 25px color-mix(
+      in srgb,
+      var(--stone-color) 35%,
+      transparent
+    );
+}
+
+/* Glowing Stone */
+
+.stone-glow {
+  width: 115px;
+  height: 115px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin: 0 auto 20px;
+
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle,
+    var(--stone-color),
+    transparent 72%
+  );
+
+  filter: drop-shadow(
+    0 0 20px var(--stone-color)
+  );
+
+  animation: stonePulse 3s ease-in-out infinite;
+}
+
+.stone-image {
+  width: 90px;
+  height: 90px;
+  object-fit: contain;
+}
+
+@keyframes stonePulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.12);
+  }
+}
+
+.stone-card h3 {
+  font-size: 23px;
+  margin: 10px 0;
+}
+
+.stone-card p {
+  color: #b8c4d4;
+  font-size: 13px;
+}
+
+.explored-badge {
+  display: inline-block;
+  margin-top: 12px;
+
+  padding: 6px 12px;
+  border-radius: 20px;
+
+  background: rgba(124, 232, 161, 0.12);
+  color: #7ce8a1;
+
+  font-size: 11px;
+  font-weight: 800;
+}
+
+/* Details */
+
+.stone-details {
+  margin-top: 40px;
+  padding: 35px;
+
+  border-radius: 20px;
+  background: #18202e;
+
+  border: 1px solid var(--stone-color);
+
+  box-shadow:
+    0 0 30px color-mix(
+      in srgb,
+      var(--stone-color) 15%,
+      transparent
+    );
+}
+
+.stone-details-header h2 {
+  font-size: 36px;
+  margin: 10px 0;
+}
+
+.stone-details-header p {
+  color: #c3ccda;
+  line-height: 1.8;
+}
+
+.stone-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  margin: 25px 0;
+}
+
+.stone-info-card {
+  padding: 20px;
+  background: #222c3b;
+  border-radius: 12px;
+}
+
+.stone-info-card span {
+  display: block;
+  color: #9eacc0;
+  font-size: 12px;
+}
+
+.stone-info-card strong {
+  display: block;
+  margin-top: 8px;
+  font-size: 16px;
+}
+
+.stone-history,
+.stone-characters,
+.stone-movies {
+  margin-top: 28px;
+}
+
+.stone-history p {
+  color: #bdc7d5;
+  line-height: 1.8;
+}
+
+.character-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.character-tags span {
+  padding: 8px 13px;
+
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid #46536a;
+  border-radius: 25px;
+
+  font-size: 13px;
+}
+
+.movie-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.movie-links a,
+.movie-links span {
+  padding: 11px 15px;
+
+  background: #273247;
+  border-radius: 9px;
+
+  color: #e5d2ff;
+  text-decoration: none;
+}
+
+.movie-links a:hover {
+  background: #49315e;
+}
+
+/* Completion Banner */
+
+.completion-banner {
+  margin-top: 35px;
+  padding: 35px;
+
+  text-align: center;
+  border-radius: 18px;
+
+  background: linear-gradient(
+    135deg,
+    #42215d,
+    #171d2c
+  );
+
+  border: 1px solid #9c67c9;
+}
+
+/* Responsive */
+
+@media (max-width: 950px) {
+  .stones-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 650px) {
+  .infinity-hero {
+    padding: 30px 20px;
+  }
+
+  .stones-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stone-details {
+    padding: 22px;
+  }
+
+  .stone-info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .progress-heading {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stone-glow {
+    animation: none;
+  }
+
+  .stone-card,
+  .progress-fill {
+    transition: none;
+  }
+}

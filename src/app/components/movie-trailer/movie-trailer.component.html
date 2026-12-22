@@ -1,0 +1,54 @@
+<div class="trailer-container">
+
+  <div class="trailer-heading">
+
+    <span class="eyebrow">
+      MARVEL CINEMATIC EXPERIENCE
+    </span>
+
+    <h2>Official Movie Trailer</h2>
+
+    <p>
+      Watch the trailer for {{ movieTitle }}.
+    </p>
+
+  </div>
+
+  @if (trailerUrl) {
+
+    <div class="trailer-card">
+
+      <div class="play-icon">
+        ▶
+      </div>
+
+      <h3>{{ movieTitle }}</h3>
+
+      <p>Experience the Marvel cinematic universe.</p>
+
+      <button
+        type="button"
+        class="watch-trailer-btn"
+        (click)="openTrailer()"
+      >
+        ▶ WATCH TRAILER
+      </button>
+
+    </div>
+
+  } @else {
+
+    <div class="trailer-unavailable">
+
+      <h3>Trailer Not Available</h3>
+
+      <p>
+        An official trailer link has not been added
+        for this movie yet.
+      </p>
+
+    </div>
+
+  }
+
+</div>

@@ -1,0 +1,191 @@
+:host {
+  display: block;
+}
+
+.character-details-page {
+  padding-bottom: 50px;
+  color: white;
+}
+
+/* Cinematic Hero */
+
+.character-hero {
+  min-height: 420px;
+  margin-top: 25px;
+  padding: 45px;
+
+  display: flex;
+  align-items: center;
+
+  background-size: cover;
+  background-position: center;
+
+  border-radius: 20px;
+  overflow: hidden;
+
+  border: 1px solid rgba(237, 29, 36, 0.25);
+}
+
+.character-hero-content {
+  max-width: 650px;
+}
+
+.back-link {
+  display: block;
+  margin-bottom: 40px;
+  color: #ff6579;
+  text-decoration: none;
+}
+
+.eyebrow {
+  color: #ff6579;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.character-hero h1 {
+  font-size: clamp(38px, 5vw, 65px);
+  font-weight: 900;
+  line-height: 1.1;
+  margin: 15px 0;
+}
+
+.character-hero p {
+  color: #d3d9e3;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+/* Character Information */
+
+.character-information {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 35px;
+  margin-top: 35px;
+}
+
+.character-portrait {
+  border-radius: 18px;
+  overflow: hidden;
+  min-height: 390px;
+
+  background: #192130;
+}
+
+.character-portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.character-profile {
+  padding: 30px;
+  background: #18202d;
+  border: 1px solid #303a4c;
+  border-radius: 18px;
+}
+
+.character-profile h2 {
+  margin-top: 0;
+  font-size: 28px;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+  margin: 25px 0;
+}
+
+.info-grid div {
+  padding: 15px;
+  background: #222c3b;
+  border-radius: 10px;
+}
+
+.info-grid span {
+  display: block;
+  font-size: 12px;
+  color: #9ba9bb;
+}
+
+.info-grid strong {
+  display: block;
+  margin-top: 7px;
+  font-size: 15px;
+}
+
+.powers-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.powers-list span {
+  padding: 9px 14px;
+  border-radius: 25px;
+
+  background: rgba(237, 29, 36, 0.12);
+  border: 1px solid rgba(237, 29, 36, 0.3);
+
+  color: #ff8c98;
+  font-size: 13px;
+}
+
+/* Movie Appearances */
+
+.appearances-section {
+  margin-top: 45px;
+}
+
+.appearances-section h2 {
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.appearances-section p {
+  color: #b8c4d4;
+  margin-bottom: 25px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fill, minmax(190px, 1fr));
+  gap: 20px;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+  .character-information {
+    grid-template-columns: 240px 1fr;
+  }
+}
+
+@media (max-width: 650px) {
+  .character-hero {
+    min-height: 350px;
+    padding: 25px;
+  }
+
+  .character-information {
+    grid-template-columns: 1fr;
+  }
+
+  .character-portrait {
+    max-width: 350px;
+    min-height: 350px;
+  }
+
+  .character-profile {
+    padding: 22px;
+  }
+
+  .info-grid {
+    grid-template-columns: 1fr;
+  }
+}

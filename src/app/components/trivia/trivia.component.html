@@ -1,0 +1,37 @@
+<div class="page-heading">
+  <span class="eyebrow">TEST YOUR KNOWLEDGE</span>
+  <h1>MCU Trivia</h1>
+  <p>Five questions. How well do you know the universe?</p>
+</div>
+
+<section class="quiz-box">
+  @if (!finished) {
+    <span class="eyebrow">
+      QUESTION {{ index + 1 }} / {{ questions.length }}
+    </span>
+
+    <h2>{{ questions[index].question }}</h2>
+
+    <div class="answers">
+      @for (option of questions[index].options; track $index) {
+        <button type="button" (click)="choose($index)">
+          {{ option }}
+        </button>
+      }
+    </div>
+  } @else {
+    <span class="eyebrow">QUIZ COMPLETE</span>
+
+    <h2>You scored {{ score }} / {{ questions.length }}</h2>
+
+    <p>
+      {{ score === questions.length
+        ? 'Perfect score!'
+        : 'Great effort. Try again to improve your score.' }}
+    </p>
+
+    <button type="button" class="primary" (click)="reset()">
+      Play again
+    </button>
+  }
+</section>

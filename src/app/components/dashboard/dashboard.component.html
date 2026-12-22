@@ -1,0 +1,72 @@
+<section class="hero marvel-hero">
+
+  <!-- Animated Marvel Poster Collage -->
+  <div class="hero-collage" aria-hidden="true">
+
+    @for (row of [1, 2]; track row) {
+
+      <div
+        class="hero-collage-row"
+        [class.reverse]="row === 2"
+      >
+
+        <div class="hero-collage-track">
+
+          @for (copy of [1, 2]; track copy) {
+
+            <div class="hero-collage-group">
+
+              @for (poster of heroPosters; track $index) {
+
+                <img
+                  [src]="poster"
+                  alt=""
+                  class="hero-collage-poster"
+                  draggable="false"
+                />
+
+              }
+
+            </div>
+
+          }
+
+        </div>
+
+      </div>
+
+    }
+
+  </div>
+
+  <!-- Dark Gradient Overlay -->
+  <div class="hero-collage-overlay"></div>
+
+  <!-- Existing Hero Content -->
+  <div class="hero-content">
+
+    <span class="eyebrow">
+      THE ULTIMATE MCU COMPANION
+    </span>
+
+    <h1>
+      EVERY HERO.<br>
+      <em>EVERY PHASE.</em><br>
+      ONE UNIVERSE.
+    </h1>
+
+    <p>
+      Explore the complete film catalog,
+      from Iron Man to the Multiverse Saga.
+    </p>
+
+    <a
+      class="primary link-button"
+      routerLink="/phases"
+    >
+      Explore all phases →
+    </a>
+
+  </div>
+
+</section>

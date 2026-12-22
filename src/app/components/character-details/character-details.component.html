@@ -1,0 +1,109 @@
+@if (character; as hero) {
+
+  <div class="character-details-page">
+
+    <!-- Cinematic Background -->
+    <div
+      class="character-hero"
+      [style.background-image]="'linear-gradient(90deg, rgba(5,8,16,.95), rgba(5,8,16,.4)), url(' + hero.backgroundImage + ')'">
+
+      <div class="character-hero-content">
+
+        <a routerLink="/characters" class="back-link">
+          ← Back to Characters
+        </a>
+
+        <span class="eyebrow">
+          MARVEL CHARACTER PROFILE
+        </span>
+
+        <h1>{{ hero.name }}</h1>
+
+        <p>{{ hero.biography }}</p>
+
+      </div>
+
+    </div>
+
+    <!-- Character Information -->
+    <section class="character-information">
+
+      <div class="character-portrait">
+        <img [src]="hero.image" [alt]="hero.name">
+      </div>
+
+      <div class="character-profile">
+
+        <h2>Character Information</h2>
+
+        <div class="info-grid">
+
+          <div>
+            <span>Real Name</span>
+            <strong>{{ hero.realName }}</strong>
+          </div>
+
+          <div>
+            <span>Portrayed By</span>
+            <strong>{{ hero.actor }}</strong>
+          </div>
+
+          <div>
+            <span>Team</span>
+            <strong>{{ hero.team }}</strong>
+          </div>
+
+          <div>
+            <span>First MCU Appearance</span>
+            <strong>{{ hero.firstAppearance }}</strong>
+          </div>
+
+        </div>
+
+        <h3>Superpowers & Abilities</h3>
+
+        <div class="powers-list">
+
+          @for (power of hero.powers; track power) {
+            <span>{{ power }}</span>
+          }
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- Movie Appearances -->
+    <section class="appearances-section">
+
+      <h2>MCU Movie Appearances</h2>
+
+      <p>
+        Explore movies featuring {{ hero.name }}.
+      </p>
+
+      <div class="cards">
+
+        @for (movie of appearances; track movie.id) {
+          <app-movie-card [movie]="movie" />
+        } @empty {
+          <p class="empty">
+            No movie appearances are available in the local catalog.
+          </p>
+        }
+
+      </div>
+
+    </section>
+
+  </div>
+
+} @else {
+
+  <div class="empty">
+    Character not found.
+    <a routerLink="/characters">Back to Characters</a>
+  </div>
+
+}

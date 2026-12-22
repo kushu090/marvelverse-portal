@@ -1,0 +1,13 @@
+declare module 'mammoth/mammoth.browser' {
+  export interface MammothResult {
+    value: string;
+    messages: Array<{
+      type: string;
+      message: string;
+    }>;
+  }
+
+  export function extractRawText(options: {
+    arrayBuffer: ArrayBuffer;
+  }): Promise<MammothResult>;
+}

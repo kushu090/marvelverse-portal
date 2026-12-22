@@ -1,0 +1,179 @@
+<section class="movie-reviews">
+
+  <div class="reviews-header">
+
+    <div>
+      <span class="eyebrow">
+        MARVELVERSE COMMUNITY
+      </span>
+
+      <h2>Movie Ratings & Reviews</h2>
+
+      <p>
+        Share your thoughts about {{ movieTitle }}.
+      </p>
+    </div>
+
+  </div>
+
+  <!-- Rating Summary -->
+
+  <div class="rating-summary">
+
+    <div class="average-rating">
+
+      <strong>
+        {{ averageRating || 'N/A' }}
+      </strong>
+
+      <span>
+        ★★★★★
+      </span>
+
+      <p>
+        {{ reviewCount }}
+        {{ reviewCount === 1 ? 'Review' : 'Reviews' }}
+      </p>
+
+    </div>
+
+    <div class="rating-description">
+
+      <h3>What do you think?</h3>
+
+      <p>
+        Rate this Marvel movie and share your experience.
+      </p>
+
+    </div>
+
+  </div>
+
+  <!-- Review Form -->
+
+  <div class="review-form">
+
+    <h3>
+      {{ myReview ? 'Edit Your Review' : 'Write a Review' }}
+    </h3>
+
+    <label>Your Rating</label>
+
+    <div class="star-rating" role="group" aria-label="Select movie rating">
+
+      @for (star of stars; track star) {
+
+        <button
+          type="button"
+          [class.active]="star <= selectedRating"
+          [attr.aria-label]="star + ' stars'"
+          [attr.aria-pressed]="selectedRating === star"
+          (click)="setRating(star)">
+          ★
+        </button>
+
+      }
+
+    </div>
+
+    <label for="reviewText">
+      Your Review
+    </label>
+
+    <textarea
+      id="reviewText"
+      [(ngModel)]="reviewText"
+      rows="5"
+      maxlength="1000"
+      placeholder="What did you think about this movie?">
+    </textarea>
+
+    <small>
+      {{ reviewText.length }}/1000 characters
+    </small>
+
+    @if (error) {
+      <p class="error" role="alert">
+        {{ error }}
+      </p>
+    }
+
+    @if (success) {
+      <p class="success" role="status">
+        {{ success }}
+      </p>
+    }
+
+    <div class="review-actions">
+
+      <button
+        type="button"
+        class="submit-btn"
+        (click)="submitReview()">
+
+        {{ myReview ? 'Update Review' : 'Submit Review' }}
+
+      </button>
+
+      @if (myReview) {
+
+        <button
+          type="button"
+          class="delete-btn"
+          (click)="deleteReview()">
+          Delete Review
+        </button>
+
+      }
+
+    </div>
+
+  </div>
+
+  <!-- Saved Reviews -->
+
+  <div class="reviews-list">
+
+    <h3>Community Reviews</h3>
+
+    @for (review of reviews; track review.id) {
+
+      <article class="review-card">
+
+        <div class="review-card-header">
+
+          <div>
+            <h4>{{ review.username }}</h4>
+
+            <small>
+              {{ review.updatedAt | date:'mediumDate' }}
+            </small>
+          </div>
+
+          <span class="review-stars">
+            {{ review.rating }}/5 ★
+          </span>
+
+        </div>
+
+        <p>{{ review.review }}</p>
+
+      </article>
+
+    } @empty {
+
+      <div class="empty-reviews">
+
+        <h4>No Reviews Yet</h4>
+
+        <p>
+          Be the first to review this Marvel movie!
+        </p>
+
+      </div>
+
+    }
+
+  </div>
+
+</section>

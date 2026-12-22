@@ -1,0 +1,323 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+/* Main Trailer Container */
+
+.trailer-container {
+  position: relative;
+  margin-top: 45px;
+  padding: 35px;
+  border-radius: 20px;
+  overflow: hidden;
+
+  background: linear-gradient(
+    135deg,
+    #141b29 0%,
+    #251725 55%,
+    #111722 100%
+  );
+
+  border: 1px solid rgba(237, 29, 36, 0.3);
+
+  box-shadow:
+    0 15px 45px rgba(0, 0, 0, 0.4),
+    0 0 25px rgba(237, 29, 36, 0.08);
+}
+
+/* Decorative Background Glow */
+
+.trailer-container::before {
+  content: "";
+  position: absolute;
+  width: 350px;
+  height: 350px;
+  right: -120px;
+  top: -150px;
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle,
+    rgba(237, 29, 36, 0.22),
+    transparent 70%
+  );
+
+  pointer-events: none;
+}
+
+/* Trailer Heading */
+
+.trailer-heading {
+  position: relative;
+  z-index: 1;
+  margin-bottom: 25px;
+}
+
+.trailer-heading .eyebrow {
+  display: inline-block;
+  color: #ff6675;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.trailer-heading h2 {
+  margin: 12px 0 8px;
+  font-size: 30px;
+  font-weight: 850;
+  color: #ffffff;
+}
+
+.trailer-heading p {
+  color: #b8c4d4;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* Trailer Display Card */
+
+.trailer-card {
+  position: relative;
+  min-height: 320px;
+  padding: 30px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  text-align: center;
+  border-radius: 16px;
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      circle at center,
+      rgba(140, 35, 60, 0.65),
+      rgba(20, 25, 40, 0.95) 70%
+    );
+
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Decorative Film Effect */
+
+.trailer-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0,
+    transparent 70px,
+    rgba(255, 255, 255, 0.015) 71px,
+    transparent 72px
+  );
+
+  pointer-events: none;
+}
+
+/* Play Icon */
+
+.play-icon {
+  position: relative;
+  z-index: 1;
+
+  width: 95px;
+  height: 95px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  margin-bottom: 20px;
+
+  border-radius: 50%;
+
+  background: linear-gradient(
+    135deg,
+    #ff4058,
+    #b10e25
+  );
+
+  color: white;
+  font-size: 40px;
+
+  box-shadow:
+    0 0 25px rgba(237, 29, 36, 0.5),
+    0 0 55px rgba(237, 29, 36, 0.2);
+
+  animation: marvelPulse 2.5s ease-in-out infinite;
+}
+
+/* Play Icon Animation */
+
+@keyframes marvelPulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 25px rgba(237, 29, 36, 0.4);
+  }
+
+  50% {
+    transform: scale(1.08);
+    box-shadow: 0 0 45px rgba(237, 29, 36, 0.7);
+  }
+}
+
+/* Movie Title */
+
+.trailer-card h3 {
+  position: relative;
+  z-index: 1;
+
+  margin: 5px 0 10px;
+  font-size: 27px;
+  font-weight: 800;
+  color: white;
+}
+
+/* Description */
+
+.trailer-card p {
+  position: relative;
+  z-index: 1;
+
+  color: #c7d0dd;
+  font-size: 14px;
+}
+
+/* Watch Trailer Button */
+
+.watch-trailer-btn {
+  position: relative;
+  z-index: 1;
+
+  margin-top: 22px;
+  padding: 15px 32px;
+
+  border: none;
+  border-radius: 10px;
+
+  background: linear-gradient(
+    135deg,
+    #ed1d24,
+    #a90e1b
+  );
+
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 1px;
+
+  cursor: pointer;
+
+  box-shadow: 0 8px 25px rgba(237, 29, 36, 0.3);
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    background 0.3s ease;
+}
+
+.watch-trailer-btn:hover {
+  transform: translateY(-4px);
+
+  background: linear-gradient(
+    135deg,
+    #ff4058,
+    #d71935
+  );
+
+  box-shadow: 0 12px 35px rgba(237, 29, 36, 0.5);
+}
+
+.watch-trailer-btn:active {
+  transform: translateY(0);
+}
+
+.watch-trailer-btn:focus-visible {
+  outline: 3px solid #ffd166;
+  outline-offset: 4px;
+}
+
+/* Trailer Not Available */
+
+.trailer-unavailable {
+  padding: 40px 25px;
+  text-align: center;
+
+  background: rgba(35, 43, 58, 0.85);
+
+  border: 1px dashed rgba(255, 255, 255, 0.2);
+  border-radius: 14px;
+}
+
+.trailer-unavailable h3 {
+  color: #ffffff;
+  font-size: 22px;
+}
+
+.trailer-unavailable p {
+  color: #aeb9c9;
+}
+
+/* Tablet */
+
+@media (max-width: 900px) {
+  .trailer-container {
+    padding: 25px;
+  }
+
+  .trailer-card {
+    min-height: 280px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .trailer-container {
+    margin-top: 30px;
+    padding: 20px;
+    border-radius: 15px;
+  }
+
+  .trailer-heading h2 {
+    font-size: 23px;
+  }
+
+  .trailer-card {
+    min-height: 260px;
+    padding: 20px;
+  }
+
+  .play-icon {
+    width: 75px;
+    height: 75px;
+    font-size: 32px;
+  }
+
+  .trailer-card h3 {
+    font-size: 21px;
+  }
+
+  .watch-trailer-btn {
+    width: 100%;
+    padding: 14px;
+    font-size: 12px;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .play-icon {
+    animation: none;
+  }
+
+  .watch-trailer-btn {
+    transition: none;
+  }
+}

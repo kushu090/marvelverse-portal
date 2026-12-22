@@ -1,0 +1,99 @@
+@if (movie; as m) {
+
+  <a class="back" routerLink="/phases">
+    ← Back to Phases
+  </a>
+
+  <section class="detail-hero">
+
+    <!-- Movie Poster -->
+    <div class="detail-art">
+
+      @if (m.poster) {
+        <img
+          [src]="m.poster"
+          [alt]="m.title"
+          class="detail-poster"
+        />
+      } @else {
+        <div class="poster-placeholder">
+          <span>✦</span>
+          <strong>{{ m.title }}</strong>
+        </div>
+      }
+
+    </div>
+
+    <!-- Movie Information -->
+    <div class="detail-content">
+
+      <span class="eyebrow">
+        PHASE {{ m.phase }} · {{ m.status }}
+      </span>
+
+      <h1>{{ m.title }}</h1>
+
+      <p class="movie-description">
+        {{ m.synopsis }}
+      </p>
+
+      <dl class="movie-information">
+
+        <dt>Release Year</dt>
+        <dd>{{ m.year }}</dd>
+
+        <dt>Director</dt>
+        <dd>{{ m.director }}</dd>
+
+        <dt>Characters</dt>
+        <dd>{{ m.characters.join(', ') }}</dd>
+
+      </dl>
+
+      <div class="button-row">
+
+        <button
+          type="button"
+          class="primary"
+          (click)="list.toggleWatched(m.id)"
+        >
+          {{ list.watched().includes(m.id)
+            ? '✓ Watched'
+            : 'Mark as Watched' }}
+        </button>
+
+        <button
+          type="button"
+          class="outline"
+          (click)="list.toggleFavorite(m.id)"
+        >
+          {{ list.favorites().includes(m.id)
+            ? '♥ Favorite'
+            : '♡ Add Favorite' }}
+        </button>
+
+      </div>
+
+    </div>
+
+  </section>
+  <app-movie-reviews
+  [movieId]="m.id"
+  [movieTitle]="m.title">
+</app-movie-reviews>
+<app-movie-trailer
+  [movieTitle]="m.title"
+  [trailerUrl]="m.trailerUrl ?? ''">
+</app-movie-trailer>
+
+<app-related-movies
+  [movie]="m">
+</app-related-movies>
+} @else {
+
+  <div class="empty">
+    Movie not found.
+    <a routerLink="/phases">Browse Movies</a>
+  </div>
+
+}

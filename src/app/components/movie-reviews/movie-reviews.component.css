@@ -1,0 +1,303 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.movie-reviews {
+  margin-top: 45px;
+  padding: 35px;
+
+  background: linear-gradient(
+    135deg,
+    #171f2e,
+    #291d2d
+  );
+
+  border: 1px solid rgba(237, 29, 36, 0.3);
+  border-radius: 20px;
+
+  color: white;
+}
+
+/* Header */
+
+.eyebrow {
+  color: #ff6579;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.reviews-header h2 {
+  font-size: 30px;
+  margin: 12px 0;
+}
+
+.reviews-header p {
+  color: #b8c4d4;
+}
+
+/* Rating Summary */
+
+.rating-summary {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+
+  margin-top: 25px;
+  padding: 25px;
+
+  background: #202a39;
+  border-radius: 15px;
+}
+
+.average-rating {
+  text-align: center;
+  min-width: 140px;
+}
+
+.average-rating strong {
+  display: block;
+  font-size: 45px;
+  color: #ffd166;
+}
+
+.average-rating span {
+  display: block;
+  color: #ffd166;
+  letter-spacing: 3px;
+}
+
+.average-rating p {
+  color: #aeb9c9;
+  font-size: 12px;
+}
+
+.rating-description h3 {
+  margin: 0 0 10px;
+}
+
+.rating-description p {
+  color: #b8c4d4;
+}
+
+/* Review Form */
+
+.review-form {
+  margin-top: 30px;
+  padding: 28px;
+
+  background: #192231;
+  border: 1px solid #354056;
+  border-radius: 15px;
+}
+
+.review-form h3 {
+  margin-top: 0;
+  font-size: 23px;
+}
+
+.review-form label {
+  display: block;
+  margin: 18px 0 10px;
+
+  color: #d4dce8;
+  font-weight: 700;
+}
+
+/* Stars */
+
+.star-rating {
+  display: flex;
+  gap: 10px;
+}
+
+.star-rating button {
+  background: transparent;
+  border: none;
+
+  color: #596477;
+  font-size: 38px;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.2s ease,
+    color 0.2s ease;
+}
+
+.star-rating button.active {
+  color: #ffd166;
+}
+
+.star-rating button:hover {
+  transform: scale(1.15);
+  color: #ffcc55;
+}
+
+.star-rating button:focus-visible {
+  outline: 2px solid #ffd166;
+  border-radius: 5px;
+}
+
+/* Textarea */
+
+.review-form textarea {
+  width: 100%;
+  padding: 15px;
+
+  background: #111925;
+  color: white;
+
+  border: 1px solid #46536a;
+  border-radius: 10px;
+
+  font: inherit;
+  resize: vertical;
+}
+
+.review-form textarea:focus {
+  outline: 2px solid #ed1d24;
+}
+
+.review-form small {
+  display: block;
+  margin-top: 7px;
+  color: #aeb9c9;
+}
+
+/* Buttons */
+
+.review-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.submit-btn,
+.delete-btn {
+  padding: 13px 22px;
+
+  border-radius: 9px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.submit-btn {
+  background: #ed1d24;
+  color: white;
+  border: none;
+}
+
+.submit-btn:hover {
+  background: #ff4058;
+}
+
+.delete-btn {
+  background: transparent;
+  color: #ff8794;
+  border: 1px solid #a63a50;
+}
+
+.delete-btn:hover {
+  background: rgba(237, 29, 36, 0.15);
+}
+
+.error {
+  color: #ff8794;
+}
+
+.success {
+  color: #7ce8a1;
+}
+
+/* Review List */
+
+.reviews-list {
+  margin-top: 35px;
+}
+
+.reviews-list h3 {
+  font-size: 24px;
+}
+
+.review-card {
+  margin-top: 15px;
+  padding: 23px;
+
+  background: #202a39;
+  border: 1px solid #354056;
+  border-radius: 13px;
+}
+
+.review-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.review-card h4 {
+  margin: 0 0 5px;
+}
+
+.review-card small {
+  color: #aeb9c9;
+}
+
+.review-stars {
+  color: #ffd166;
+  font-weight: 800;
+}
+
+.review-card p {
+  color: #c7d0dd;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.empty-reviews {
+  padding: 35px;
+  text-align: center;
+
+  background: #202a39;
+  border-radius: 13px;
+}
+
+.empty-reviews p {
+  color: #aeb9c9;
+}
+
+/* Responsive */
+
+@media (max-width: 650px) {
+
+  .movie-reviews {
+    padding: 20px;
+  }
+
+  .rating-summary {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .review-form {
+    padding: 20px;
+  }
+
+  .star-rating button {
+    font-size: 32px;
+  }
+
+  .review-card-header {
+    align-items: flex-start;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .star-rating button {
+    transition: none;
+  }
+}

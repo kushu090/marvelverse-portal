@@ -1,0 +1,74 @@
+.phase-container {
+  padding: 30px;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #090909, #1d1d1d);
+  color: white;
+}
+
+h1 {
+  color: #ed1d24;
+  font-size: 32px;
+  font-weight: 800;
+}
+
+.phase-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin: 30px 0;
+}
+
+.phase-buttons button {
+  background: #242424;
+  color: white;
+  padding: 12px 22px;
+  border: 1px solid #ed1d24;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.phase-buttons button:hover,
+.phase-buttons button.active {
+  background: #ed1d24;
+}
+
+.movie-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 25px;
+}
+
+.movie-card {
+  background: #202020;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: 0.3s;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.4);
+}
+
+.movie-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 8px 25px rgba(237,29,36,0.3);
+}
+
+.movie-card img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+}
+
+.movie-info {
+  padding: 15px;
+}
+
+.movie-info h3 {
+  color: #fff;
+}
+
+.movie-info span {
+  display: inline-block;
+  background: #ed1d24;
+  padding: 5px 10px;
+  border-radius: 5px;
+}

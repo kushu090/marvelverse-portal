@@ -1,0 +1,94 @@
+<div class="page-heading">
+
+  <span class="eyebrow">
+    HEROES & VILLAINS
+  </span>
+
+  <h1>Marvel Character Explorer</h1>
+
+  <p>
+    Discover your favorite heroes and villains
+    from the Marvel Cinematic Universe.
+  </p>
+
+</div>
+
+<div class="filters">
+
+  <input
+    type="text"
+    aria-label="Search characters"
+    placeholder="Search Marvel characters..."
+    [(ngModel)]="search"
+  />
+
+</div>
+
+<div class="character-grid">
+
+  @for (character of characters; track character) {
+
+    <article class="marvel-character-card">
+
+      <!-- Character Background Image -->
+
+      <img
+        class="character-background"
+        [src]="getCharacterImage(character)"
+        [alt]="character"
+        (error)="onImageError($event)"
+        loading="lazy"
+      />
+
+      <!-- Dark Gradient Overlay -->
+
+      <div class="character-overlay"></div>
+
+      <!-- Character Information -->
+
+      <div class="character-content">
+
+        <span class="character-badge">
+          MCU CHARACTER
+        </span>
+        <h2>
+  <a
+    [routerLink]="['/characters', getCharacterId(character)]"
+    class="character-profile-link">
+    {{ character }}
+  </a>
+</h2>
+
+        <p class="appearance-count">
+          {{ appearances(character).length }}
+          Movie Appearances
+        </p>
+
+        <div class="character-movies">
+
+          @for (
+            movie of appearances(character).slice(0, 4);
+            track movie.id
+          ) {
+
+            <a [routerLink]="['/movie', movie.id]">
+              {{ movie.title }} →
+            </a>
+
+          }
+
+        </div>
+
+      </div>
+
+    </article>
+
+  } @empty {
+
+    <p class="empty">
+      No matching Marvel characters found.
+    </p>
+
+  }
+
+</div>

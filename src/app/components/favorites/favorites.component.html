@@ -1,0 +1,1 @@
+<div class="page-heading"><span class="eyebrow">YOUR COLLECTION</span><h1>Your favorites</h1><p>Saved locally in this browser.</p></div><div class="cards">@for(m of items;track m.id){<app-movie-card [movie]="m" />}@empty{<div class="empty">You have not saved any favorites yet. <a routerLink="/phases">Explore movies →</a></div>}</div>

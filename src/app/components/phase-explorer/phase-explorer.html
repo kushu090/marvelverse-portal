@@ -1,0 +1,48 @@
+<div class="phase-container">
+
+  <h1>MARVEL CINEMATIC UNIVERSE</h1>
+
+  <p>Explore Marvel movies phase by phase</p>
+
+  <div class="phase-buttons">
+
+    <button
+      *ngFor="let phase of phases"
+      (click)="selectPhase(phase)"
+      [class.active]="selectedPhase === phase">
+
+      Phase {{ phase }}
+
+    </button>
+
+  </div>
+
+  <h2>Phase {{ selectedPhase }} Movies</h2>
+
+  <div class="movie-grid">
+
+    <div class="movie-card" *ngFor="let movie of movies">
+
+      <img [src]="movie.poster" [alt]="movie.title">
+
+      <div class="movie-info">
+
+        <h3>{{ movie.title }}</h3>
+
+        <p>{{ movie.releaseYear }}</p>
+
+        <p>{{ movie.director }}</p>
+
+        <span>{{ movie.status }}</span>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <p *ngIf="movies.length === 0">
+    Movie data for this phase will be added soon.
+  </p>
+
+</div>

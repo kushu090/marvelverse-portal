@@ -1,0 +1,20 @@
+.dashboard-background {
+  animation: marvelBackgroundZoom 35s ease-in-out infinite alternate;
+  transform-origin: center;
+}
+
+@keyframes marvelBackgroundZoom {
+  from {
+    transform: scale(1);
+  }
+
+  to {
+    transform: scale(1.12);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-background {
+    animation: none;
+  }
+}

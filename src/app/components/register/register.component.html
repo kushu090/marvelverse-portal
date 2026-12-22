@@ -1,0 +1,97 @@
+<div class="auth-page">
+
+  <div class="auth-card">
+
+    <div class="marvel-logo">
+      MARVEL<span>VERSE</span>
+    </div>
+
+    <h1>Join the Universe</h1>
+
+    <p class="subtitle">
+      Create your Marvelverse account
+    </p>
+
+    <form (ngSubmit)="register()">
+
+      <label for="username">Username</label>
+
+      <input
+        id="username"
+        type="text"
+        name="username"
+        [(ngModel)]="username"
+        placeholder="Choose username"
+        autocomplete="username"
+        required
+      />
+
+      <label for="email">Email Address</label>
+
+      <input
+        id="email"
+        type="email"
+        name="email"
+        [(ngModel)]="email"
+        placeholder="Enter email"
+        autocomplete="email"
+        required
+        email
+      />
+
+      <label for="password">Password</label>
+
+      <input
+        id="password"
+        [type]="showPassword ? 'text' : 'password'"
+        name="password"
+        [(ngModel)]="password"
+        placeholder="Minimum 8 characters"
+        autocomplete="new-password"
+        minlength="8"
+        required
+      />
+
+      <label for="confirmPassword">Confirm Password</label>
+
+      <input
+        id="confirmPassword"
+        [type]="showPassword ? 'text' : 'password'"
+        name="confirmPassword"
+        [(ngModel)]="confirmPassword"
+        placeholder="Confirm password"
+        autocomplete="new-password"
+        required
+      />
+
+      <label class="checkbox-row">
+        <input
+          type="checkbox"
+          [(ngModel)]="showPassword"
+          name="showPassword"
+        />
+        Show passwords
+      </label>
+
+      @if (error) {
+        <p class="error" role="alert">{{ error }}</p>
+      }
+
+      @if (success) {
+        <p class="success" role="status">{{ success }}</p>
+      }
+
+      <button type="submit" class="auth-button">
+        CREATE ACCOUNT →
+      </button>
+
+    </form>
+
+    <p class="auth-link">
+      Already registered?
+      <a routerLink="/login">Login here</a>
+    </p>
+
+  </div>
+
+</div>

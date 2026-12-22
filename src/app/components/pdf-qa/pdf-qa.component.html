@@ -1,0 +1,152 @@
+<div class="qa-container">
+
+  <header class="hero">
+    <div class="hero-icon">📚</div>
+    <h1>PDF & Word Intelligence Hub</h1>
+    <p>
+      Upload your PDF,Word explore its contents,
+      and get document-based answers.
+    </p>
+  </header>
+
+  <section class="upload-card">
+
+    <h2>📤 Upload Your Document</h2>
+
+    <label class="upload-zone">
+      <span class="upload-icon">📄</span>
+      <strong>Choose a PDF/Doc document</strong>
+      <span>Maximum file size: 20 MB</span>
+
+      <input
+  type="file"
+  accept=".pdf,.docx"
+  (change)="onFileSelected($event)"
+  [disabled]="loading"
+  hidden
+/>
+    </label>
+
+    <div *ngIf="loading" class="loading">
+      ⏳ Reading and analyzing your PDF...
+    </div>
+
+    <div *ngIf="error" class="error">
+      {{ error }}
+    </div>
+
+   <div *ngIf="fileName" class="file-info">
+
+  <div>
+    <strong>
+      {{ fileType === 'pdf' ? '📕' : '📘' }}
+      {{ fileName }}
+    </strong>
+
+    <p *ngIf="fileType === 'pdf'">
+      {{ totalPages }} pages detected
+    </p>
+
+    <p *ngIf="fileType === 'docx'">
+      Word document successfully loaded
+    </p>
+  </div>
+
+  <button
+    class="reset-btn"
+    (click)="reset()">
+    Remove
+  </button>
+
+</div>
+
+  </section>
+
+  <ng-container *ngIf="documentSections.length && !loading">
+
+    <section class="question-card">
+
+      <h2>💬 Ask Your Document</h2>
+
+      <p>
+        Enter a question about the uploaded PDF.
+      </p>
+
+      <div class="question-input">
+
+        <input
+          type="text"
+          [(ngModel)]="question"
+          placeholder="Ask anything about your PDF..."
+          (keyup.enter)="askQuestion()"
+        />
+
+        <button
+          (click)="askQuestion()"
+          [disabled]="!question.trim()">
+          Ask
+        </button>
+
+      </div>
+
+    </section>
+
+    <section class="suggestions-card">
+
+      <h2>🧠 Suggested Questions</h2>
+
+      <div class="suggestion-list">
+
+        <button
+          *ngFor="let q of suggestedQuestions"
+          (click)="askQuestion(q)"
+          class="suggestion">
+
+          {{ q }}
+
+        </button>
+
+      </div>
+
+    </section>
+
+    <section class="answers-card">
+
+      <h2>✅ Questions & Answers</h2>
+
+      <div
+        *ngIf="questions.length === 0"
+        class="empty-state">
+
+        Your answers will appear here.
+
+      </div>
+
+      <article
+        *ngFor="let item of questions"
+        class="answer-item">
+
+        <div class="question-label">
+          Q. {{ item.question }}
+        </div>
+
+        <div class="answer-text">
+          <strong>Answer:</strong>
+          {{ item.answer }}
+        </div>
+
+        <span
+          *ngIf="item.page > 0"
+          class="page-badge">
+
+          📍 Source: Page {{ item.page }}
+
+        </span>
+
+      </article>
+
+    </section>
+
+  </ng-container>
+
+</div>

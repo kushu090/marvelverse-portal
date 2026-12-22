@@ -1,0 +1,3 @@
+import { Component } from '@angular/core';import { RouterLink } from '@angular/router';import { MovieService } from '../../services/movie.service';import { WatchlistService } from '../../services/watchlist.service';import { MovieCardComponent } from '../movie-card/movie-card.component';
+@Component({selector:'app-watchlist',standalone:true,imports:[RouterLink,MovieCardComponent],templateUrl:'./watchlist.component.html'})
+export class WatchlistComponent {constructor(public movies:MovieService,public list:WatchlistService){}get items(){return this.movies.all().filter(m=>this.list.watched().includes(m.id));}}

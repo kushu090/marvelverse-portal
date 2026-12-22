@@ -1,0 +1,9 @@
+<div class="shell"><aside class="sidebar"><a class="brand" routerLink="/dashboard">MARVEL<span>VERSE</span><small>MCU EXPLORER</small></a><nav aria-label="Main navigation">@for(item of nav;track item[1]){<a [routerLink]="item[1]" routerLinkActive="active"><b>{{item[2]}}</b> {{item[0]}}</a>}</nav><button
+  type="button"
+  class="logout-btn"
+  (click)="logout()">
+
+  <span>⏻</span>
+  Logout
+
+</button></aside><div class="main"><header class="topbar"><a class="mobile-brand" routerLink="/dashboard">MARVELVERSE</a><span>THE INFINITY & MULTIVERSE SAGAS</span><a routerLink="/phases" class="pill">Explore phases →</a></header><router-outlet /></div></div>

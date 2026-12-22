@@ -1,0 +1,255 @@
+<div class="trivia-page">
+
+  <section class="trivia-hero">
+    <span class="eyebrow">MARVELVERSE CHALLENGE</span>
+
+    <h1>Marvel Trivia Arena</h1>
+
+    <p>
+      Test your MCU knowledge, earn high scores,
+      and become a Marvel Trivia Champion.
+    </p>
+  </section>
+
+  <!-- Category Selection -->
+
+  @if (!quizStarted && !quizCompleted) {
+
+    <section class="category-section">
+
+      <h2>Choose Your Challenge</h2>
+
+      <div class="category-grid">
+
+        @for (category of categories; track category) {
+
+          <button
+            type="button"
+            class="category-card"
+            (click)="startQuiz(category)"
+          >
+
+            <span class="category-icon">★</span>
+
+            <h3>{{ category }}</h3>
+
+            <p>Start your Marvel challenge</p>
+
+            <span class="start-label">
+              START QUIZ →
+            </span>
+
+          </button>
+
+        }
+
+      </div>
+
+    </section>
+
+    <!-- Leaderboard -->
+
+    <section class="leaderboard-section">
+
+      <h2>Marvel Leaderboard</h2>
+
+      <div class="leaderboard-list">
+
+        @for (result of leaderboard; track result.id) {
+
+          <div class="leaderboard-row">
+
+            <strong>{{ $index + 1 }}</strong>
+
+            <span>{{ result.username }}</span>
+
+            <span>{{ result.category }}</span>
+
+            <span>{{ result.percentage }}%</span>
+
+          </div>
+
+        } @empty {
+
+          <p>No quiz results yet. Be the first champion!</p>
+
+        }
+
+      </div>
+
+    </section>
+
+  }
+
+  <!-- Active Quiz -->
+
+  @if (quizStarted && currentQuestion; as question) {
+
+    <section class="quiz-panel">
+
+      <div class="quiz-topbar">
+
+        <span>{{ selectedCategory }}</span>
+
+        <span>
+          Question {{ currentQuestionIndex + 1 }}
+          of {{ questions.length }}
+        </span>
+
+        <span [class.timer-warning]="timeLeft <= 5">
+          ⏱ {{ timeLeft }}s
+        </span>
+
+      </div>
+
+      <div class="quiz-progress">
+        <div [style.width.%]="progressPercentage"></div>
+      </div>
+
+      <h2>{{ question.question }}</h2>
+
+      <div class="answer-grid">
+
+        @for (option of question.options; track $index) {
+
+          <button
+            type="button"
+            class="answer-option"
+            [class.selected]="selectedAnswer === $index"
+            [class.correct]="answerSubmitted &&
+              question.correctAnswer === $index"
+            [class.incorrect]="answerSubmitted &&
+              selectedAnswer === $index &&
+              selectedAnswer !== question.correctAnswer"
+            [disabled]="answerSubmitted"
+            (click)="selectAnswer($index)"
+          >
+            {{ option }}
+          </button>
+
+        }
+
+      </div>
+
+      @if (answerSubmitted) {
+
+        <div class="answer-feedback">
+
+          <h3>
+            {{ answers[answers.length - 1].isCorrect
+              ? 'Correct Answer!'
+              : 'Incorrect Answer' }}
+          </h3>
+
+          <p>{{ question.explanation }}</p>
+
+        </div>
+
+        <button
+          type="button"
+          class="primary-btn"
+          (click)="nextQuestion()"
+        >
+          {{ currentQuestionIndex === questions.length - 1
+            ? 'Finish Quiz'
+            : 'Next Question →' }}
+        </button>
+
+      } @else {
+
+        <button
+          type="button"
+          class="primary-btn"
+          [disabled]="selectedAnswer === null"
+          (click)="submitAnswer()"
+        >
+          Submit Answer
+        </button>
+
+      }
+
+    </section>
+
+  }
+
+  <!-- Results -->
+
+  @if (quizCompleted) {
+
+    <section class="result-panel">
+
+      <span class="eyebrow">CHALLENGE COMPLETE</span>
+
+      <h2>Quiz Completed!</h2>
+
+      <div class="result-score">
+        {{ percentage }}%
+      </div>
+
+      <h3>
+        {{ score }} / {{ questions.length }} Correct Answers
+      </h3>
+
+      <p>
+        {{ percentage === 100
+          ? 'Perfect! You are a Marvel Trivia Master!'
+          : 'Great effort! Keep exploring the MCU.' }}
+      </p>
+
+      <div class="result-actions">
+
+        <button
+          type="button"
+          class="primary-btn"
+          (click)="restartQuiz()"
+        >
+          Try Again
+        </button>
+
+        <button
+          type="button"
+          class="secondary-btn"
+          (click)="backToCategories()"
+        >
+          Choose Another Category
+        </button>
+
+      </div>
+
+      <div class="review-section">
+
+        <h3>Answer Review</h3>
+
+        @for (answer of answers; track answer.question.id) {
+
+          <div class="review-card">
+
+            <strong>{{ answer.question.question }}</strong>
+
+            <p>
+              Your Answer:
+              {{ answer.selectedAnswer === null
+                ? 'Not answered'
+                : answer.question.options[answer.selectedAnswer] }}
+            </p>
+
+            <p>
+              Correct Answer:
+              {{ answer.question.options[answer.question.correctAnswer] }}
+            </p>
+
+            <span [class.correct-text]="answer.isCorrect">
+              {{ answer.isCorrect ? '✓ Correct' : '✗ Incorrect' }}
+            </span>
+
+          </div>
+
+        }
+
+      </div>
+
+    </section>
+
+  }
+
+</div>

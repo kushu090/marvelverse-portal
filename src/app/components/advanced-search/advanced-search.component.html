@@ -1,0 +1,226 @@
+<div class="advanced-search-page">
+
+  <!-- Page Heading -->
+
+  <div class="search-heading">
+
+    <span class="eyebrow">
+      MARVEL CINEMATIC UNIVERSE
+    </span>
+
+    <h1>Explore MCU Movies</h1>
+
+    <p>
+      Search, filter and discover movies across
+      all six Marvel Cinematic Universe phases.
+    </p>
+
+  </div>
+
+  <!-- Search and Filters -->
+
+  <section class="filter-panel">
+
+    <div class="filter-panel-heading">
+
+      <div>
+        <h2>Advanced Movie Search</h2>
+        <p>Find your next Marvel adventure.</p>
+      </div>
+
+      <button
+        type="button"
+        class="reset-btn"
+        (click)="resetFilters()">
+        ↻ Reset Filters
+      </button>
+
+    </div>
+
+    <!-- Main Search -->
+
+    <div class="search-input-wrapper">
+
+      <span class="search-icon">⌕</span>
+
+      <input
+        type="search"
+        [(ngModel)]="searchTerm"
+        placeholder="Search movie, character or director..."
+        aria-label="Search movies"
+      />
+
+    </div>
+
+    <!-- Filter Grid -->
+
+    <div class="filter-grid">
+
+      <!-- Phase -->
+
+      <div class="filter-group">
+
+        <label for="phase">MCU Phase</label>
+
+        <select
+          id="phase"
+          [(ngModel)]="selectedPhase">
+
+          <option [ngValue]="0">All Phases</option>
+
+          @for (phase of phases; track phase) {
+            <option [ngValue]="phase">
+              Phase {{ phase }}
+            </option>
+          }
+
+        </select>
+
+      </div>
+
+      <!-- Release Year -->
+
+      <div class="filter-group">
+
+        <label for="year">Release Year</label>
+
+        <select
+          id="year"
+          [(ngModel)]="selectedYear">
+
+          <option [ngValue]="0">All Years</option>
+
+          @for (year of years; track year) {
+            <option [ngValue]="year">
+              {{ year }}
+            </option>
+          }
+
+        </select>
+
+      </div>
+
+      <!-- Status -->
+
+      <div class="filter-group">
+
+        <label for="status">Release Status</label>
+
+        <select
+          id="status"
+          [(ngModel)]="selectedStatus">
+
+          <option value="All">All Movies</option>
+          <option value="Released">Released</option>
+          <option value="Upcoming">Upcoming</option>
+
+        </select>
+
+      </div>
+
+      <!-- Director -->
+
+      <div class="filter-group">
+
+        <label for="director">Director</label>
+
+        <select
+          id="director"
+          [(ngModel)]="selectedDirector">
+
+          <option value="All">All Directors</option>
+
+          @for (director of directors; track director) {
+            <option [value]="director">
+              {{ director }}
+            </option>
+          }
+
+        </select>
+
+      </div>
+
+      <!-- Sorting -->
+
+      <div class="filter-group">
+
+        <label for="sort">Sort Movies</label>
+
+        <select
+          id="sort"
+          [(ngModel)]="sortBy">
+
+          <option value="newest">Newest First</option>
+          <option value="oldest">Oldest First</option>
+          <option value="title-asc">Title A-Z</option>
+          <option value="title-desc">Title Z-A</option>
+          <option value="phase">Phase Order</option>
+
+        </select>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Results -->
+
+  <section class="search-results">
+
+    <div class="results-heading">
+
+      <div>
+        <h2>Movie Results</h2>
+
+        <p aria-live="polite">
+          Showing {{ filteredMovies.length }}
+          of {{ totalMovies }} MCU movies
+        </p>
+      </div>
+
+      <span class="results-badge">
+        {{ filteredMovies.length }} FOUND
+      </span>
+
+    </div>
+
+    @if (filteredMovies.length > 0) {
+
+      <div class="results-grid">
+
+        @for (movie of filteredMovies; track movie.id) {
+
+          <app-movie-card
+            [movie]="movie">
+          </app-movie-card>
+
+        }
+
+      </div>
+
+    } @else {
+
+      <div class="no-results">
+
+        <div class="no-results-icon">⌕</div>
+
+        <h3>No Movies Found</h3>
+
+        <p>
+          Try changing your search term or filters.
+        </p>
+
+        <button
+          type="button"
+          (click)="resetFilters()">
+          Clear Filters
+        </button>
+
+      </div>
+
+    }
+
+  </section>
+
+</div>

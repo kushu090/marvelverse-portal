@@ -1,0 +1,20 @@
+<article class="movie-card"><a class="poster" [routerLink]="['/movie', movie.id]">
+
+  @if (movie.poster) {
+    <img
+      [src]="movie.poster"
+      [alt]="movie.title"
+      class="movie-poster"
+      loading="lazy"
+    />
+  } @else {
+    <span class="poster-symbol">✦</span>
+  }
+
+  <span class="poster-phase">
+    PHASE {{ movie.phase }}
+  </span>
+
+  <strong>{{ movie.title }}</strong>
+
+</a><div class="movie-meta"><div><a [routerLink]="['/movie',movie.id]">{{movie.title}}</a><small>{{movie.year}} · {{movie.status}}</small></div><div class="card-actions"><button type="button" [attr.aria-label]="list.favorites().includes(movie.id)?'Remove favorite':'Add favorite'" (click)="list.toggleFavorite(movie.id)">{{list.favorites().includes(movie.id)?'♥':'♡'}}</button><button type="button" [attr.aria-label]="list.watched().includes(movie.id)?'Mark unwatched':'Mark watched'" (click)="list.toggleWatched(movie.id)">{{list.watched().includes(movie.id)?'✓':'○'}}</button></div></div></article>

@@ -1,0 +1,152 @@
+<div class="marvel-login">
+
+  <!-- Animated Marvel Collage -->
+
+  <div class="collage-background" aria-hidden="true">
+
+    @for (row of [1, 2, 3]; track row) {
+
+      <div
+        class="collage-row"
+        [class.reverse]="row === 2"
+      >
+
+        <div class="collage-track">
+
+          @for (copy of [1, 2]; track copy) {
+
+            <div class="collage-group">
+
+              @for (poster of posters; track $index) {
+
+                <img
+                  [src]="poster"
+                  alt=""
+                  class="collage-poster"
+                  draggable="false"
+                />
+
+              }
+
+            </div>
+
+          }
+
+        </div>
+
+      </div>
+
+    }
+
+  </div>
+
+  <div class="login-overlay"></div>
+
+  <!-- Login Form -->
+
+  <main class="login-content">
+
+    <section class="login-glass">
+
+      <div class="marvel-logo">
+        MARVEL<span>VERSE</span>
+      </div>
+
+      <p class="login-subtitle">
+        Marvel Cinematic Universe Portal
+      </p>
+
+      <h1>Welcome Back, Hero!</h1>
+
+      <p class="login-description">
+        Sign in to explore the Marvel Multiverse.
+      </p>
+      
+      <form (ngSubmit)="login()" #loginForm="ngForm">
+
+        <!-- Username -->
+
+        <label for="username">
+          Username
+        </label>
+
+        <input
+          id="username"
+          type="text"
+          name="username"
+          [(ngModel)]="username"
+          placeholder="Enter username"
+          autocomplete="username"
+          required
+        />
+
+        <!-- Password -->
+
+        <label for="password">
+          Password
+        </label>
+
+        <div class="password-container">
+
+          <input
+            id="password"
+            [type]="showPassword ? 'text' : 'password'"
+            name="password"
+            [(ngModel)]="password"
+            placeholder="Enter password"
+            autocomplete="current-password"
+            required
+          />
+
+          <button
+            type="button"
+            class="toggle-password"
+            (click)="togglePassword()"
+          >
+            {{ showPassword ? 'Hide' : 'Show' }}
+          </button>
+
+        </div>
+
+        <div class="login-extra-links">
+
+  <a routerLink="/forgot-password">
+    Forgot Password?
+  </a>
+
+  <p>
+    New to Marvelverse?
+    <a routerLink="/register">
+      Create Account
+    </a>
+  </p>
+
+</div>
+        <!-- Error Message -->
+
+        @if (error) {
+          <p class="login-error" role="alert">
+            {{ error }}
+          </p>
+        }
+
+        <!-- Login Button -->
+
+        <button
+          type="submit"
+          class="login-button"
+        >
+          LOGIN TO MARVELVERSE →
+        </button>
+
+      </form>
+
+      <p class="login-footer">
+        Every hero has a story. Discover yours.
+      </p>
+
+    </section>
+
+  </main>
+
+</div>
